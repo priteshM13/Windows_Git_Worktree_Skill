@@ -1,0 +1,8 @@
+{
+  "name": "windows-git-worktree",
+  "description": "Handle git worktrees on Windows safely: junctions, per-worktree services and safe removal",
+  "version": "0.1.0",
+  "author": { "name": "priteshM13" },
+  "repository": "https://github.com/priteshM13/Windows_Git_Worktree_Skill",
+  "license": "MIT"
+}

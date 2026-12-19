@@ -1,0 +1,11 @@
+{
+  "name": "windows-git-worktree-skill",
+  "description": "The windows-git-worktree skill as a Claude Code plugin",
+  "owner": { "name": "priteshM13" },
+  "plugins": [
+    {
+      "name": "windows-git-worktree",
+      "source": "./"
+    }
+  ]
+}
