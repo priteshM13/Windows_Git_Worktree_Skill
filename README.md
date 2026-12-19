@@ -36,7 +36,8 @@ Update later with `npx skills update`.
 ### By cloning
 
 ```bash
-git clone https://github.com/priteshM13/Windows_Git_Worktree_Skill ~/.claude/skills/windows-git-worktree
+git clone https://github.com/priteshM13/Windows_Git_Worktree_Skill
+cp -r Windows_Git_Worktree_Skill/skills/windows-git-worktree ~/.claude/skills/
 ```
 
 ## Use it
@@ -47,16 +48,16 @@ Ask in your own words. For example:
 - "Run tests in three worktrees at once."
 - "Remove the worktree for the merged branch."
 
-The agent follows the rules in `SKILL.md`. For removal it unlinks each junction first and checks that the real folders are intact.
+The agent follows the rules in `skills/windows-git-worktree/SKILL.md`. For removal it unlinks each junction first and checks that the real folders are intact.
 
 ## The removal script
 
-`scripts/remove-worktree.ps1` works in Windows PowerShell 5.1 and needs only git.
+`skills/windows-git-worktree/scripts/remove-worktree.ps1` works in Windows PowerShell 5.1 and needs only git.
 
 ```powershell
-.\scripts\remove-worktree.ps1 -Path C:\work\myrepo-feature          # dry run
-.\scripts\remove-worktree.ps1 -Path C:\work\myrepo-feature -Apply   # remove
-.\scripts\remove-worktree.ps1 -SelfTest                             # test on a throwaway repo
+.\skills\windows-git-worktree\scripts\remove-worktree.ps1 -Path C:\work\myrepo-feature          # dry run
+.\skills\windows-git-worktree\scripts\remove-worktree.ps1 -Path C:\work\myrepo-feature -Apply   # remove
+.\skills\windows-git-worktree\scripts\remove-worktree.ps1 -SelfTest                             # test on a throwaway repo
 ```
 
 The dry run is the default. It lists each junction with its target, shows the git status result and prints the steps. With `-Apply` it unlinks the junctions without recursion, checks that every target keeps the same number of entries, then runs `git worktree remove` without `--force`. It refuses to run when `git status` is not clean.
@@ -67,11 +68,11 @@ The self-test builds a repo, a worktree and a junction in your temp folder. It r
 
 | Path | What it holds |
 |---|---|
-| `SKILL.md` | The skill: rules, create, run, remove |
-| `references/pitfalls.md` | Why junction deletes are risky, and other Windows problems |
-| `references/checklist.md` | Checklists for create and remove |
-| `examples/session.md` | An example session with invented names |
-| `scripts/remove-worktree.ps1` | The safe removal script |
+| `skills/windows-git-worktree/SKILL.md` | The skill: rules, create, run, remove |
+| `skills/windows-git-worktree/references/pitfalls.md` | Why junction deletes are risky, and other Windows problems |
+| `skills/windows-git-worktree/references/checklist.md` | Checklists for create and remove |
+| `skills/windows-git-worktree/examples/session.md` | An example session with invented names |
+| `skills/windows-git-worktree/scripts/remove-worktree.ps1` | The safe removal script |
 
 ## Licence
 

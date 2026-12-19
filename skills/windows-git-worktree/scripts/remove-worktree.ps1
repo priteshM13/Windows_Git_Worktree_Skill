@@ -7,7 +7,7 @@
   checks git status, and prints the steps. With -Apply it unlinks each junction (non-recursive),
   checks every target is intact, then runs `git worktree remove` without --force.
   -SelfTest builds a throwaway repo under $env:TEMP and checks the whole flow.
-  Works in Windows PowerShell 5.1.
+  Needs Windows (it makes junctions with cmd mklink), Windows PowerShell 5.1 or later, and git 2.28 or later (self-test uses git init -b). It imports no modules.
 
 .EXAMPLE
   .\remove-worktree.ps1 -Path C:\work\myrepo-feature
