@@ -1,6 +1,7 @@
 ---
 name: windows-git-worktree
 description: "Use when you create, run parallel work in, or remove git worktrees on Windows, especially when you share node_modules or other heavy folders with directory junctions, run several agents or dev servers side by side, or are about to delete a worktree or a folder that may hold a junction. Covers junction setup, per-worktree ports and scratch databases, safe removal (a wrong delete can wipe the real shared files), CRLF, long paths and file locks. Not for Linux or macOS, where symlinks and rm behave differently."
+license: MIT
 metadata:
   version: 0.1.0
 ---
